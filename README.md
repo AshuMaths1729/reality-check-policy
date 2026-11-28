@@ -2,6 +2,11 @@
 
 Entry point: `policy.pi05_rc:Pi05RealityCheck` (`manifest.json`, schema v3).
 
+**Submit with:** model `https://huggingface.co/ashuMaths/reality-check-pi05`, revision
+`e4855a8ee0585b74bd71222a232db39ba0e37daf` (tag `pi05_v1-step-005000`). `manifest.json` has no model field (the schema
+allows only `contract`, `schema_version` and `entry_point`), so the model and its commit are chosen on the submit form.
+Practice on Modal (8 public repetitions): 0.03 pts mean, 27 s of the 90 s `/act` budget per repetition.
+
 - **Model:** [`lerobot/pi05_base`](https://huggingface.co/lerobot/pi05_base) fully fine-tuned on
   [`w3joe/reality-check-dataset`](https://huggingface.co/datasets/w3joe/reality-check-dataset) (v3.0) with
   [`training/modal_train_pi05.py`](https://github.com/AshuMaths1729/RealityCheck/blob/main/training/modal_train_pi05.py)
