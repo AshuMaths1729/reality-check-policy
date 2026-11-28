@@ -22,6 +22,7 @@ from rc_sdk.policy import Policy
 
 HOME_Q = (-2.932028, -1.278959, -2.076159, -1.365526, 1.570474, 0.615173307)
 MAX_JOINT_DELTA = 0.05
+JOINT_LIMITS = np.array((6.28319, 6.28319, 2.792526803190927, 6.28319, 6.28319, 6.28319))
 CHUNK = 16
 CAMERAS = {"wrist": "observation.images.camera1", "left": "observation.images.camera2", "right": "observation.images.camera3"}
 
@@ -90,7 +91,8 @@ class SmolVLARealityCheck(Policy):
             start = target.copy()
             actions = []
             for row in self._predict(obs):
-                delta = np.clip(row[:6] - target, -MAX_JOINT_DELTA, MAX_JOINT_DELTA)
+                goal = np.clip(row[:6], -JOINT_LIMITS, JOINT_LIMITS)  # the runner clamps the target sum the same way
+                delta = np.clip(goal - target, -MAX_JOINT_DELTA, MAX_JOINT_DELTA)
                 target += delta
                 gripper = float(np.clip(row[6], 0.0, 1.0)) if row.shape[0] > 6 else 1.0
                 actions.append({"type": "joint_delta", "values": [float(v) for v in delta], "gripper": gripper})
