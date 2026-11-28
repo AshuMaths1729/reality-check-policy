@@ -11,8 +11,8 @@ Entry point: `policy.pi05_rc:Pi05RealityCheck` (`manifest.json`, schema v3).
   `/weights`: `pi05/` (bf16 checkpoint and processors) and `paligemma_tokenizer/`. Every training checkpoint is a commit
   tagged `<run>-step-<N>`.
 - **Actions:** the postprocessor returns absolute joint targets. `act()` tracks the commanded target from `HOME_Q`, turns the
-  first 16 predictions into increments clipped to ±0.05 rad, and returns them as an `action_chunk`. The gripper is scaled
-  between the simulator (open = 1.0) and the dataset (open = 0.8).
+  first 16 predictions into increments clipped to ±0.05 rad, and returns them as an `action_chunk`. The gripper command is
+  scaled from the dataset's range (open = 0.8) to the simulator's (open = 1.0); the gripper state is 0–1 in both.
 
 ```sh
 huggingface-cli download ashuMaths/reality-check-pi05 --revision <tag> --local-dir /tmp/rc-weights
