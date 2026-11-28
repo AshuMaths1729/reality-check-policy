@@ -80,8 +80,9 @@ def safe_delta(target: np.ndarray, delta: np.ndarray, max_delta: float) -> np.nd
 
     if not _ok(target + delta):
         here = box_margin(joint_origins(target))
-        for frac in (0.5, 0.25, 0.0):
+        for frac in (0.5, 0.25):
             m = box_margin(joint_origins(target + frac * delta))
             if m >= BOX_MARGIN or m > here:  # inside, or at least moving back in
                 return delta * frac
+        return np.zeros_like(delta)
     return delta
