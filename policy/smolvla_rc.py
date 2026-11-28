@@ -20,6 +20,8 @@ from PIL import Image
 
 from rc_sdk.policy import Policy
 
+from policy.safety import safe_delta
+
 HOME_Q = (-2.932028, -1.278959, -2.076159, -1.365526, 1.570474, 0.615173307)
 MAX_JOINT_DELTA = 0.05
 JOINT_LIMITS = np.array((6.28319, 6.28319, 2.792526803190927, 6.28319, 6.28319, 6.28319))
@@ -94,6 +96,7 @@ class SmolVLARealityCheck(Policy):
             for row in self._predict(obs):
                 goal = np.clip(row[:6], -JOINT_LIMITS, JOINT_LIMITS)  # the runner clamps the target sum the same way
                 delta = np.clip(goal - target, -MAX_JOINT_DELTA, MAX_JOINT_DELTA)
+                delta = safe_delta(target, delta, MAX_JOINT_DELTA)  # J1/J3, safety box, flange speed
                 target += delta
                 gripper = float(np.clip(row[6] / DATASET_GRIPPER_OPEN, 0.0, 1.0)) if row.shape[0] > 6 else 1.0
                 actions.append({"type": "joint_delta", "values": [float(v) for v in delta], "gripper": gripper})
