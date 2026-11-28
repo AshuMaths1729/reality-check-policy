@@ -3,12 +3,19 @@
 Entry point: `policy.pi05_rc:Pi05RealityCheck` (`manifest.json`, schema v3).
 
 **Submit with:** model `https://huggingface.co/ashuMaths/reality-check-pi05`, revision
-`e4855a8ee0585b74bd71222a232db39ba0e37daf` (tag `pi05_v1-step-005000`). `manifest.json` has no model field (the schema
+`4a3a89f13463d5e8767d3264897e3eb9e136f58f` (tag `pi05_sim_v1-step-002500`). `manifest.json` has no model field (the schema
 allows only `contract`, `schema_version` and `entry_point`), so the model and its commit are chosen on the submit form.
-Practice on Modal (8 public repetitions): 0.03 pts mean, 27 s of the 90 s `/act` budget per repetition.
 
-- **Model:** [`lerobot/pi05_base`](https://huggingface.co/lerobot/pi05_base) fully fine-tuned on
-  [`w3joe/reality-check-dataset`](https://huggingface.co/datasets/w3joe/reality-check-dataset) (v3.0) with
+Practice on Modal (public tasks, seeds 0-3, engine before the 28 Nov safety-limit update):
+
+| Revision | bolt_to_tray | bolt_and_nut_to_fixture | Public mean |
+|---|---|---|---|
+| `pi05_sim_v1-step-002500` (`4a3a89f1`) | 52.54 | 0.39 | **26.46** |
+| `pi05_v1-step-005000` (`e4855a8e`) | 0.00 | 0.05 | 0.03 |
+
+- **Model:** [`lerobot/pi05_base`](https://huggingface.co/lerobot/pi05_base) fully fine-tuned for 5k steps on
+  [`w3joe/reality-check-dataset`](https://huggingface.co/datasets/w3joe/reality-check-dataset) (v3.0) (`pi05_v1`), then 2.5k steps on
+  1,150 scripted `bolt_to_tray` demos recorded in the public engine (`pi05_sim_v1`), with
   [`training/modal_train_pi05.py`](https://github.com/AshuMaths1729/RealityCheck/blob/main/training/modal_train_pi05.py)
   (recipe of [`tomandethan-rc/rc-policy`](https://huggingface.co/tomandethan-rc/rc-policy): chunk 50, relative joint actions with an
   absolute gripper, quantile normalisation). Cameras: left, wrist, right → `base_0_rgb`, `left_wrist_0_rgb`, `right_wrist_0_rgb`.
