@@ -6,12 +6,16 @@ Entry point: `policy.pi05_rc:Pi05RealityCheck` (`manifest.json`, schema v3).
 `4a3a89f13463d5e8767d3264897e3eb9e136f58f` (tag `pi05_sim_v1-step-002500`). `manifest.json` has no model field (the schema
 allows only `contract`, `schema_version` and `entry_point`), so the model and its commit are chosen on the submit form.
 
-Practice on Modal (public tasks, seeds 0-3, engine before the 28 Nov safety-limit update):
+Practice on Modal (public engine with the 28 Nov safety limits; public tasks, seeds 0-3; `bolt_to_tray` also seeds 4-15):
 
-| Revision | bolt_to_tray | bolt_and_nut_to_fixture | Public mean |
-|---|---|---|---|
-| `pi05_sim_v1-step-002500` (`4a3a89f1`) | 52.54 | 0.39 | **26.46** |
-| `pi05_v1-step-005000` (`e4855a8e`) | 0.00 | 0.05 | 0.03 |
+| Revision | bolt_to_tray | bolt_and_nut_to_fixture | Public mean | bolt_to_tray solved, seeds 0-15 |
+|---|---|---|---|---|
+| `pi05_sim_v1-step-002500` (`4a3a89f1`), safety filter | 52.32 | 0.32 | 26.32 | 14/16 |
+| `pi05_sim_v1-step-002500` (`4a3a89f1`), no filter | 104.41 | 0.26 | 52.34 | 14/16 |
+| `pi05_v1-step-010000` (`51f8a3af`) | 0.00 | 0.00 | 0.00 | |
+
+No repetition ended in a protective stop. Seeds 0-3 swing between 2/4 and 4/4 solved from run to run (π0.5 samples
+noise), so compare the 16-seed column.
 
 - **Model:** [`lerobot/pi05_base`](https://huggingface.co/lerobot/pi05_base) fully fine-tuned for 5k steps on
   [`w3joe/reality-check-dataset`](https://huggingface.co/datasets/w3joe/reality-check-dataset) (v3.0) (`pi05_v1`), then 2.5k steps on
@@ -25,6 +29,10 @@ Practice on Modal (public tasks, seeds 0-3, engine before the 28 Nov safety-limi
 - **Actions:** the postprocessor returns absolute joint targets. `act()` tracks the commanded target from `HOME_Q`, turns the
   first 16 predictions into increments clipped to ±0.05 rad, and returns them as an `action_chunk`. The gripper command is
   scaled from the dataset's range (open = 0.8) to the simulator's (open = 1.0); the gripper state is 0–1 in both.
+- **Safety:** every increment then passes `policy/safety.py`, which keeps the commanded target inside the limits of
+  `contestants/SAFETY.md` (a breach is a protective stop that ends the repetition): J1 within HOME ±90° and J3 within
+  −160° to −30° (4° margin), every UR joint origin 3 cm inside the safety box, and the commanded flange speed ≤ 0.42 m/s
+  (the stop is at 0.6 m/s; the arm lags its target and can overshoot). Forward kinematics follow the engine's `ur12e.xml`.
 
 ```sh
 huggingface-cli download ashuMaths/reality-check-pi05 --revision <tag> --local-dir /tmp/rc-weights
