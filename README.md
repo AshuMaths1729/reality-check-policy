@@ -3,7 +3,7 @@
 Entry point: `policy.pi05_rc:Pi05RealityCheck` (`manifest.json`, schema v3).
 
 **Submit with:** model `https://huggingface.co/ashuMaths/reality-check-pi05`, revision
-`4a3a89f13463d5e8767d3264897e3eb9e136f58f` (tag `pi05_sim_v1-step-002500`). `manifest.json` has no model field (the schema
+`9bfe5cfb25c56b2daf324fb3113e0be825bfe874` (tag `pi05_sim_v1-step-005000`). `manifest.json` has no model field (the schema
 allows only `contract`, `schema_version` and `entry_point`), so the model and its commit are chosen on the submit form.
 
 Practice on Modal (public engine with the 28 Nov safety limits; public tasks, seeds 0-3; `bolt_to_tray` also seeds 4-15):
@@ -24,7 +24,7 @@ No repetition ended in a protective stop. Seeds 0-3 swing between 2/4 and 4/4 so
 noise), so compare the 16-seed column.
 
 - **Model:** [`lerobot/pi05_base`](https://huggingface.co/lerobot/pi05_base) fully fine-tuned for 5k steps on
-  [`w3joe/reality-check-dataset`](https://huggingface.co/datasets/w3joe/reality-check-dataset) (v3.0) (`pi05_v1`), then 2.5k steps on
+  [`w3joe/reality-check-dataset`](https://huggingface.co/datasets/w3joe/reality-check-dataset) (v3.0) (`pi05_v1`), then 5k steps on
   1,150 scripted `bolt_to_tray` demos recorded in the public engine (`pi05_sim_v1`), with
   [`training/modal_train_pi05.py`](https://github.com/AshuMaths1729/RealityCheck/blob/main/training/modal_train_pi05.py)
   (recipe of [`tomandethan-rc/rc-policy`](https://huggingface.co/tomandethan-rc/rc-policy): chunk 50, relative joint actions with an
