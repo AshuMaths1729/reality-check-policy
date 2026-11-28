@@ -12,7 +12,7 @@ Entry point: `policy.pi05_rc:Pi05RealityCheck` (`manifest.json`, schema v3).
   tagged `<run>-step-<N>`.
 - **Actions:** the postprocessor returns absolute joint targets. `act()` tracks the commanded target from `HOME_Q`, turns the
   first 16 predictions into increments clipped to ±0.05 rad, and returns them as an `action_chunk`. The gripper command is
-  scaled from the dataset's range (open = 0.8) to the simulator's (open = 1.0); the gripper state is 0–1 in both.
+  rescaled from the dataset's open = 0.8 to the simulator's 1.0; the measured gripper state is already on the same scale.
 
 ```sh
 huggingface-cli download ashuMaths/reality-check-pi05 --revision <tag> --local-dir /tmp/rc-weights

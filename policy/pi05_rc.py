@@ -25,7 +25,7 @@ HOME_Q = (-2.932028, -1.278959, -2.076159, -1.365526, 1.570474, 0.615173307)
 MAX_JOINT_DELTA = 0.05
 JOINT_LIMITS = np.array((6.28319, 6.28319, 2.792526803190927, 6.28319, 6.28319, 6.28319))
 CHUNK = 16
-DATASET_GRIPPER_OPEN = 0.8  # the dataset's gripper command when fully open; the simulator uses 1.0 (state is 0-1 in both)
+DATASET_GRIPPER_OPEN = 0.8  # the dataset's gripper command when fully open (its measured state reaches 1.0, like the simulator)
 CAMERAS = {
     "left": "observation.images.base_0_rgb",
     "wrist": "observation.images.left_wrist_0_rgb",

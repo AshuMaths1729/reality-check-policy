@@ -24,7 +24,7 @@ HOME_Q = (-2.932028, -1.278959, -2.076159, -1.365526, 1.570474, 0.615173307)
 MAX_JOINT_DELTA = 0.05
 JOINT_LIMITS = np.array((6.28319, 6.28319, 2.792526803190927, 6.28319, 6.28319, 6.28319))
 CHUNK = 16
-DATASET_GRIPPER_OPEN = 0.8  # the dataset's gripper state/command when fully open; the simulator uses 1.0
+DATASET_GRIPPER_OPEN = 0.8  # the dataset's gripper command when fully open (its measured state reaches 1.0, like the simulator)
 CAMERAS = {"wrist": "observation.images.camera1", "left": "observation.images.camera2", "right": "observation.images.camera3"}
 
 
@@ -61,7 +61,7 @@ class SmolVLARealityCheck(Policy):
 
     def _predict(self, obs: Dict[str, Any]) -> np.ndarray:
         proprio = obs["proprio"]
-        state = list(proprio["joint_pos"]) + [float(proprio["gripper"]) * DATASET_GRIPPER_OPEN]
+        state = list(proprio["joint_pos"]) + [float(proprio["gripper"])]
         frame: Dict[str, Any] = {
             "observation.state": torch.tensor(state, dtype=torch.float32),
             "task": obs["instruction"],
