@@ -1,21 +1,26 @@
-# Reality Check policy: SmolVLA fine-tuned on the Reality Check dataset
+# Reality Check policy: π0.5 fine-tuned on Reality Check data
 
-Entry point: `policy.smolvla_rc:SmolVLARealityCheck` (`manifest.json`, schema v3).
+Entry point: `policy.pi05_rc:Pi05RealityCheck` (`manifest.json`, schema v3).
 
-- **Model:** [`lerobot/smolvla_base`](https://huggingface.co/lerobot/smolvla_base) fine-tuned on
+- **Model:** [`lerobot/pi05_base`](https://huggingface.co/lerobot/pi05_base) fully fine-tuned on
   [`w3joe/reality-check-dataset`](https://huggingface.co/datasets/w3joe/reality-check-dataset) (v3.0) with
-  [`training/modal_train_smolvla.py`](https://github.com/AshuMaths1729/RealityCheck/blob/main/training/modal_train_smolvla.py) on a Modal GPU. Cameras: wrist, left, right → camera1..3; state and
-  action are the 6 joint positions plus the gripper.
-- **Weights:** [`ashuMaths/reality-check-smolvla`](https://huggingface.co/ashuMaths/reality-check-smolvla), mounted at
-  `/weights`: `policy/` (fine-tuned checkpoint) and `smolvlm2/` (SmolVLM2-500M config/tokenizer). Every
-  training checkpoint is a commit tagged `<run>-step-<N>`.
-- **Actions:** the model predicts absolute joint targets. `act()` tracks the commanded target from `HOME_Q`,
-  turns each prediction into an increment clipped to ±0.05 rad, and returns a 16-step `action_chunk`.
+  [`training/modal_train_pi05.py`](https://github.com/AshuMaths1729/RealityCheck/blob/main/training/modal_train_pi05.py)
+  (recipe of [`tomandethan-rc/rc-policy`](https://huggingface.co/tomandethan-rc/rc-policy): chunk 50, relative joint actions with an
+  absolute gripper, quantile normalisation). Cameras: left, wrist, right → `base_0_rgb`, `left_wrist_0_rgb`, `right_wrist_0_rgb`.
+- **Weights:** [`ashuMaths/reality-check-pi05`](https://huggingface.co/ashuMaths/reality-check-pi05) (Gemma licence), mounted at
+  `/weights`: `pi05/` (bf16 checkpoint and processors) and `paligemma_tokenizer/`. Every training checkpoint is a commit
+  tagged `<run>-step-<N>`.
+- **Actions:** the postprocessor returns absolute joint targets. `act()` tracks the commanded target from `HOME_Q`, turns the
+  first 16 predictions into increments clipped to ±0.05 rad, and returns them as an `action_chunk`. The gripper is scaled
+  between the simulator (open = 1.0) and the dataset (open = 0.8).
 
 ```sh
-huggingface-cli download ashuMaths/reality-check-smolvla --local-dir /tmp/rc-weights
+huggingface-cli download ashuMaths/reality-check-pi05 --revision <tag> --local-dir /tmp/rc-weights
 python3 scripts/selftest.py --weights /tmp/rc-weights   # must end with ALL PASS
 ```
+
+The earlier SmolVLA policy is still in `policy/smolvla_rc.py` (`policy.smolvla_rc:SmolVLARealityCheck`, weights
+[`ashuMaths/reality-check-smolvla`](https://huggingface.co/ashuMaths/reality-check-smolvla)).
 
 # Reality Check policy starter
 
