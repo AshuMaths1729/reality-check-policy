@@ -12,7 +12,13 @@ Practice on Modal (public engine with the 28 Nov safety limits; public tasks, se
 |---|---|---|---|---|
 | `pi05_sim_v1-step-002500` (`4a3a89f1`), safety filter | 52.32 | 0.32 | 26.32 | 14/16 |
 | `pi05_sim_v1-step-002500` (`4a3a89f1`), no filter | 104.41 | 0.26 | 52.34 | 14/16 |
+| `pi05_sim_v1-step-005000` (`9bfe5cfb`), safety filter | 79.90 | 0.00 | 39.95 | 15/16 |
+| `pi05_mixed_v1-step-005000` (`819146f0`), safety filter | 71.64 | 0.22 | 35.93 | 11/16 |
+| `pi05_mixed_v1-step-002500` (`afb66730`), safety filter | 65.04 | 0.00 | 32.52 | 8/16 |
 | `pi05_v1-step-010000` (`51f8a3af`) | 0.00 | 0.00 | 0.00 | |
+
+`pi05_mixed_v1` fine-tunes `pi05_v1-step-005000` on the team dataset `PinkyyyC/reality-check-sim-mixed` (real episodes plus
+scripted demos with wider scene variation); its solves take 260-970 steps against about 150 for `pi05_sim_v1`.
 
 No repetition ended in a protective stop. Seeds 0-3 swing between 2/4 and 4/4 solved from run to run (π0.5 samples
 noise), so compare the 16-seed column.
