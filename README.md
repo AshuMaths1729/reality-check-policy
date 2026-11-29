@@ -3,17 +3,21 @@
 Entry point: `policy.pi05_rc:Pi05RealityCheck` (`manifest.json`, schema v3).
 
 **Submit with:** model `https://huggingface.co/ashuMaths/reality-check-pi05`, revision
-`39f1ac1570757b60448d81f4039f2bee39cf895a` (tag `pi05_v2-step-010000`). `manifest.json` has no model field (the schema
+`4035e05fac9c9df7e870f04679d80fa530c488ed` (tag `pi05_v2-step-012500`). `manifest.json` has no model field (the schema
 allows only `contract`, `schema_version` and `entry_point`), so the model and its commit are chosen on the submit form.
 
 Practice on Modal for `pi05_v2` (public engine with the 28 Nov safety limits, safety filter on; public tasks, seeds 0-15):
 
 | Revision | bolt_to_tray | bolt_and_nut_to_fixture | Public mean | Solved: tray, fixture |
 |---|---|---|---|---|
+| `pi05_v2-step-012500` (`4035e05f`) | 104.06 | 5.67 | 54.86 | 16/16, 0/16 |
+| `pi05_v2-step-015000` (`10ec1bae`) | 98.43 | 15.58 | 57.01 | 15/16, 2/16 |
 | `pi05_v2-step-010000` (`39f1ac15`) | 98.26 | 14.59 | 56.42 | 15/16, 2/16 |
 | `pi05_v2-step-002500` (`dd447b95`) | 90.53 | 0.70 | 45.62 | 14/16, 0/16 |
 
 Seeds 0-7 only: `pi05_v2-step-007500` (`130c5f5b`) 78.41 / 2.45, `pi05_v2-step-005000` (`7b2d3c34`) 76.29 / 1.79.
+Judged (engine-v2, 4 repetitions per task, overall score): 12.5k 17.33 (tray 104.94, fixture 22.41), 15k 14.13,
+10k 7.95, `pi05_sim_v1-step-002500` 13.55. Practice is noisy at this sample size, so 12.5k is pinned on its judged score.
 Most unsolved fixture repetitions with 10k still score 7.5-9.3 partial credit (nut seated, bolt near its bore).
 
 Earlier checkpoints (seeds 0-3; `bolt_to_tray` also seeds 4-15):
