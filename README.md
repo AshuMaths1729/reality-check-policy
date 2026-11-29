@@ -3,10 +3,20 @@
 Entry point: `policy.pi05_rc:Pi05RealityCheck` (`manifest.json`, schema v3).
 
 **Submit with:** model `https://huggingface.co/ashuMaths/reality-check-pi05`, revision
-`9bfe5cfb25c56b2daf324fb3113e0be825bfe874` (tag `pi05_sim_v1-step-005000`). `manifest.json` has no model field (the schema
+`39f1ac1570757b60448d81f4039f2bee39cf895a` (tag `pi05_v2-step-010000`). `manifest.json` has no model field (the schema
 allows only `contract`, `schema_version` and `entry_point`), so the model and its commit are chosen on the submit form.
 
-Practice on Modal (public engine with the 28 Nov safety limits; public tasks, seeds 0-3; `bolt_to_tray` also seeds 4-15):
+Practice on Modal for `pi05_v2` (public engine with the 28 Nov safety limits, safety filter on; public tasks, seeds 0-15):
+
+| Revision | bolt_to_tray | bolt_and_nut_to_fixture | Public mean | Solved: tray, fixture |
+|---|---|---|---|---|
+| `pi05_v2-step-010000` (`39f1ac15`) | 98.26 | 14.59 | 56.42 | 15/16, 2/16 |
+| `pi05_v2-step-002500` (`dd447b95`) | 90.53 | 0.70 | 45.62 | 14/16, 0/16 |
+
+Seeds 0-7 only: `pi05_v2-step-007500` (`130c5f5b`) 78.41 / 2.45, `pi05_v2-step-005000` (`7b2d3c34`) 76.29 / 1.79.
+Most unsolved fixture repetitions with 10k still score 7.5-9.3 partial credit (nut seated, bolt near its bore).
+
+Earlier checkpoints (seeds 0-3; `bolt_to_tray` also seeds 4-15):
 
 | Revision | bolt_to_tray | bolt_and_nut_to_fixture | Public mean | bolt_to_tray solved, seeds 0-15 |
 |---|---|---|---|---|
@@ -29,6 +39,12 @@ noise), so compare the 16-seed column.
   [`training/modal_train_pi05.py`](https://github.com/AshuMaths1729/RealityCheck/blob/main/training/modal_train_pi05.py)
   (recipe of [`tomandethan-rc/rc-policy`](https://huggingface.co/tomandethan-rc/rc-policy): chunk 50, relative joint actions with an
   absolute gripper, quantile normalisation). Cameras: left, wrist, right → `base_0_rgb`, `left_wrist_0_rgb`, `right_wrist_0_rgb`.
+- **`pi05_v2`:** continues from `pi05_sim_v1-step-005000` for 10k steps on 4,136 scripted demos (1.26M frames): the 1,100
+  `bolt_to_tray` demos (×2) plus 2,001 new ones for `bolt_and_nut_to_fixture` and 24 variant tasks built from the public engine's
+  parts (M16/M24/M30 bolts into their bores, with decoys; M24/M30/M36 nuts into their pockets; bolt plus nut; nuts, bolts
+  and the washer into the tray), all with the public scene randomisation
+  ([`training/fixture_expert.py`](https://github.com/AshuMaths1729/RealityCheck/blob/main/training/fixture_expert.py),
+  [`training/sim_variants.py`](https://github.com/AshuMaths1729/RealityCheck/blob/main/training/sim_variants.py)).
 - **Weights:** [`ashuMaths/reality-check-pi05`](https://huggingface.co/ashuMaths/reality-check-pi05) (Gemma licence), mounted at
   `/weights`: `pi05/` (bf16 checkpoint and processors) and `paligemma_tokenizer/`. Every training checkpoint is a commit
   tagged `<run>-step-<N>`.
