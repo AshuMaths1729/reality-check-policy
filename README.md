@@ -1,8 +1,14 @@
-# Reality Check policy: π0.5 fine-tuned on Reality Check data
+# Reality Check policy: goal-aware heuristic v2
 
-Entry point: `policy.pi05_rc:Pi05RealityCheck` (`manifest.json`, schema v3).
+Submit this branch's commit with the public [heuristic weights](https://huggingface.co/yuvanth-ravuri/reality-check-heuristic-v2), revision `224bd150654a70610e562fe3536fb3d0f4751985`. The schema-v3 entry point `policy.agent:HeuristicPolicy` uses RGB observations, goal images, instructions and proprioception. It reads three NumPy archives from `/weights` and needs no network or GPU for inference.
 
-**Submit with:** model `https://huggingface.co/ashuMaths/reality-check-pi05`, revision
+Public GPU practice on seeds 45–50 completed 6/6 tray and 5/6 fixture runs. These are practice results, not a hidden-task score.
+
+## Previous policy: π0.5 fine-tuned on Reality Check data
+
+Previous entry point: `policy.pi05_rc:Pi05RealityCheck` (schema v3). The checkpoint notes below apply only to that entry point.
+
+**π0.5 weights:** model `https://huggingface.co/ashuMaths/reality-check-pi05`, revision
 `4035e05fac9c9df7e870f04679d80fa530c488ed` (tag `pi05_v2-step-012500`). `manifest.json` has no model field (the schema
 allows only `contract`, `schema_version` and `entry_point`), so the model and its commit are chosen on the submit form.
 
